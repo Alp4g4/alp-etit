@@ -1,0 +1,39 @@
+package components
+
+type ButtonVariant int
+
+const (
+	ButtonPrimary ButtonVariant = iota
+	ButtonSecondary
+)
+
+const buttonBase = "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50"
+
+var buttonVariants = map[ButtonVariant]string{
+	ButtonPrimary:   "bg-primary text-on-primary hover:bg-primary-hover",
+	ButtonSecondary: "border border-line-strong bg-surface text-content hover:bg-surface-muted",
+}
+
+type ButtonProps struct {
+	Label   string
+	Variant ButtonVariant
+	Submit  bool
+}
+
+func (p ButtonProps) buttonType() string {
+	if p.Submit {
+		return "submit"
+	}
+	return "button"
+}
+
+templ Button(p ButtonProps) {
+	<button type={ p.buttonType() } class={ buttonBase, buttonVariants[p.Variant], focusRing }>{ p.Label }</button>
+}
+
+// LinkButton is the same visual component as Button, for a navigation
+// (a GET link) instead of a form submission — never a link built with
+// hand-written classes in a page.
+templ LinkButton(href, label string, variant ButtonVariant) {
+	<a href={ templ.SafeURL(href) } class={ buttonBase, buttonVariants[variant], focusRing }>{ label }</a>
+}

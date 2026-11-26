@@ -1,0 +1,39 @@
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [Build]
+    types: [completed]
+
+jobs:
+  deploy:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      packages: read
+    steps:
+      - name: Resolve image tag
+        id: tag
+        run: |
+          ref="${{ github.event.workflow_run.head_branch }}"
+          echo "version=${ref#alp-etit-v}" >> "$GITHUB_OUTPUT"
+
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+          ping: ${{ secrets.VPS_HOST }}
+
+      - name: Deploy over Tailscale SSH
+        run: |
+          tailscale ssh root@${{ secrets.VPS_HOST }} "
+            set -euo pipefail
+
+            echo '${{ secrets.GITHUB_TOKEN }}' | docker login ghcr.io -u '${{ github.actor }}' --password-stdin
+
+            cd /mnt/user/alp-stack/alp-etit
+            docker-compose pull
+            docker-compose up -d
+          "

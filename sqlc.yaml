@@ -1,0 +1,31 @@
+version: "2"
+sql:
+  - engine: postgresql
+    schema: internal/infrastructure/postgres/migrations
+    queries: internal/infrastructure/postgres/queries
+    gen:
+      go:
+        package: sqlcgen
+        out: internal/infrastructure/postgres/sqlcgen
+        sql_package: pgx/v5
+        emit_pointers_for_null_types: true
+        rename:
+          avatar_url: AvatarURL
+          oauth_provider: OAuthProvider
+          oauth_subject: OAuthSubject
+        overrides:
+          - db_type: uuid
+            go_type:
+              type: UUID
+              import: uuid
+          - db_type: timestamptz
+            go_type: time.Time
+          - db_type: timestamptz
+            nullable: true
+            go_type:
+              type: time.Time
+              pointer: true
+          - column: user_account.email
+            go_type:
+              type: Email
+              import: github.com/Alp4g4/alp-etit/internal/domain/user

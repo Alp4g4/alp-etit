@@ -1,0 +1,21 @@
+package views
+
+// HomeView is the view model of the placeholder home page: proof that the
+// login flow works end to end.
+type HomeView struct {
+	Name  string
+	Email string
+}
+
+templ HomePage(vm HomeView) {
+	@Layout("Home") {
+		@HomeContent(vm)
+	}
+}
+
+templ HomeContent(vm HomeView) {
+	<div class="space-y-2">
+		<h1 class="text-2xl font-semibold text-content">Welcome</h1>
+		<p class="text-content-muted">Signed in as { vm.Name } ({ vm.Email })</p>
+	</div>
+}

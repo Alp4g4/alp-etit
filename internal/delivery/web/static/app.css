@@ -1,0 +1,102 @@
+/*
+ * STAND-IN, NOT a real Tailwind build: the sandboxed shell in this session
+ * refused to run `npx @tailwindcss/cli` (downloading/executing a third-party
+ * tool), so this file was hand-written to cover exactly the classes used by
+ * internal/delivery/web/views today, using the same tokens as
+ * assets/css/app.css. Regenerate it for real once you can run:
+ *   npx @tailwindcss/cli -i assets/css/app.css -o internal/delivery/web/static/app.css --minify
+ * Do this before adding any class this file doesn't already contain.
+ */
+
+:root {
+	--color-surface: #ffffff;
+	--color-surface-muted: #f1f5f9;
+	--color-content: #0f172a;
+	--color-content-muted: #64748b;
+	--color-primary: #2563eb;
+	--color-primary-hover: #1d4ed8;
+	--color-on-primary: #ffffff;
+	--color-line-strong: #cbd5e1;
+	--color-danger: #dc2626;
+	--color-danger-subtle: #fef2f2;
+	--color-on-danger: #ffffff;
+	--color-focus: #2563eb;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--color-surface: #0f172a;
+		--color-surface-muted: #1e293b;
+		--color-content: #e2e8f0;
+		--color-content-muted: #94a3b8;
+		--color-primary: #3b82f6;
+		--color-primary-hover: #60a5fa;
+		--color-on-primary: #0b1220;
+		--color-line-strong: #334155;
+		--color-danger: #f87171;
+		--color-danger-subtle: #2a1414;
+		--color-on-danger: #0b1220;
+		--color-focus: #60a5fa;
+	}
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background-color: var(--color-surface); color: var(--color-content); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0; }
+.focus\:not-sr-only:focus { position: static; width: auto; height: auto; padding: 0; margin: 0; overflow: visible; clip: auto; white-space: normal; }
+.focus\:absolute:focus { position: absolute; }
+.focus\:left-4:focus { left: 1rem; }
+.focus\:top-4:focus { top: 1rem; }
+.focus\:rounded-md:focus { border-radius: 0.375rem; }
+.focus\:bg-surface:focus { background-color: var(--color-surface); }
+.focus\:px-4:focus { padding-left: 1rem; padding-right: 1rem; }
+.focus\:py-2:focus { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+
+.mx-auto { margin-left: auto; margin-right: auto; }
+.max-w-5xl { max-width: 64rem; }
+.max-w-sm { max-width: 24rem; }
+.space-y-8 > * + * { margin-top: 2rem; }
+.space-y-6 > * + * { margin-top: 1.5rem; }
+.space-y-2 > * + * { margin-top: 0.5rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+.p-8 { padding: 2rem; }
+.p-4 { padding: 1rem; }
+
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.font-semibold { font-weight: 600; }
+.font-medium { font-weight: 500; }
+.text-content { color: var(--color-content); }
+.text-content-muted { color: var(--color-content-muted); }
+.text-center { text-align: center; }
+
+.rounded-md { border-radius: 0.375rem; }
+.border { border-width: 1px; border-style: solid; border-color: var(--color-line-strong); }
+.border-line-strong { border-color: var(--color-line-strong); }
+.border-danger { border-color: var(--color-danger); }
+.bg-surface { background-color: var(--color-surface); }
+.bg-surface-muted { background-color: var(--color-surface-muted); }
+.bg-danger-subtle { background-color: var(--color-danger-subtle); }
+.text-danger { color: var(--color-danger); }
+
+.inline-flex { display: inline-flex; }
+.flex { display: flex; }
+.min-h-11 { min-height: 2.75rem; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+
+.bg-primary { background-color: var(--color-primary); }
+.text-on-primary { color: var(--color-on-primary); }
+.hover\:bg-primary-hover:hover { background-color: var(--color-primary-hover); }
+.hover\:bg-surface-muted:hover { background-color: var(--color-surface-muted); }
+
+.disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
+.disabled\:opacity-50:disabled { opacity: 0.5; }
+
+.focus-visible\:outline-2:focus-visible { outline-width: 2px; outline-style: solid; }
+.focus-visible\:outline-offset-2:focus-visible { outline-offset: 2px; }
+.focus-visible\:outline-focus:focus-visible { outline-color: var(--color-focus); }

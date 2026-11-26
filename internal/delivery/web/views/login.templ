@@ -1,0 +1,24 @@
+package views
+
+import "github.com/Alp4g4/alp-etit/internal/delivery/web/views/components"
+
+// LoginView is the view model of the login page: display-ready strings only.
+type LoginView struct {
+	ErrorMessage string
+}
+
+templ LoginPage(vm LoginView) {
+	@Layout("Sign in") {
+		@LoginCard(vm)
+	}
+}
+
+templ LoginCard(vm LoginView) {
+	<div class="mx-auto max-w-sm space-y-6 rounded-md border border-line-strong bg-surface p-8 text-center">
+		<h1 class="text-2xl font-semibold text-content">Sign in</h1>
+		if vm.ErrorMessage != "" {
+			@components.Alert(components.AlertDanger, vm.ErrorMessage)
+		}
+		@components.LinkButton("/auth/google/login", "Sign in with Google", components.ButtonPrimary)
+	</div>
+}

@@ -1,0 +1,35 @@
+package views
+
+import "github.com/Alp4g4/alp-etit/internal/delivery/web/static"
+
+// Every status but 204 is swapped: the server decides where. A 422 replaces the
+// form it answers, any other error is retargeted to #alerts by the server.
+const htmxConfig = `{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"[45]..","swap":true,"error":true}]}`
+
+templ Layout(title string) {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="utf-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1"/>
+			<meta name="htmx-config" content={ htmxConfig }/>
+			<title>{ title }</title>
+			<link rel="stylesheet" href={ static.URL("app.css") }/>
+			<script src={ static.URL("htmx.min.js") } defer></script>
+		</head>
+		<body>
+			<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2">Skip to content</a>
+			<main id="main" class="mx-auto max-w-5xl space-y-8 px-4 py-8">
+				<div id="alerts"></div>
+				{ children... }
+			</main>
+		</body>
+	</html>
+}
+
+templ ErrorPage(message string) {
+	@Layout("Error") {
+		<h1 class="text-2xl font-semibold text-content">Something went wrong</h1>
+		<p class="text-content-muted">{ message }</p>
+	}
+}
