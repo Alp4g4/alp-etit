@@ -38,12 +38,10 @@ func NewAuthHandler(starter oauthLoginStarter, completer oauthLoginCompleter, co
 	return &AuthHandler{starter: starter, completer: completer, cookieSecure: cookieSecure, logger: logger}
 }
 
-// loginErrorMessages maps a ?error= query value to the copy shown on the
-// login page, in one place.
 var loginErrorMessages = map[string]string{
-	"invalid_state": "Your sign-in attempt expired or was invalid. Please try again.",
-	"access_denied": "This Google account is not allowed to sign in.",
-	"login_failed":  "Something went wrong signing you in. Please try again.",
+	"invalid_state": "That sign-in attempt expired. Try again.",
+	"access_denied": "This Google account isn't on the list.",
+	"login_failed":  "Sign-in didn't go through. Try again.",
 }
 
 func (h *AuthHandler) LoginPage(w http.ResponseWriter, r *http.Request) {
@@ -112,8 +110,6 @@ func (h *AuthHandler) setOAuthCookie(w http.ResponseWriter, name, value string) 
 	})
 }
 
-// readAndClearCookie returns a short-lived cookie's value and immediately
-// expires it: state and nonce are single-use.
 func readAndClearCookie(w http.ResponseWriter, r *http.Request, name, path string) string {
 	c, err := r.Cookie(name)
 	http.SetCookie(w, &http.Cookie{Name: name, Value: "", Path: path, MaxAge: -1})

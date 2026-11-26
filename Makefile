@@ -2,7 +2,7 @@ MIGRATIONS := internal/infrastructure/postgres/migrations
 GOOSE := go tool goose -dir $(MIGRATIONS)
 
 .PHONY: run build check check-deps vet test tidy fmt \
-	templ-generate sqlc-generate \
+	templ-generate sqlc-generate css \
 	migrate-create migrate-up migrate-down migrate-status migrate-check \
 	up down
 

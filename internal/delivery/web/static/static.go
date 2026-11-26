@@ -11,7 +11,6 @@ import (
 //go:embed app.css htmx.min.js
 var files embed.FS
 
-// versions holds a short hash of each file, computed once from the embedded content.
 var versions = hashFiles()
 
 func hashFiles() map[string]string {
@@ -25,13 +24,10 @@ func hashFiles() map[string]string {
 	return v
 }
 
-// URL returns the path of an asset with its content hash: a new build gets a new
-// URL, so browsers can cache every version forever.
 func URL(name string) string {
 	return "/static/" + name + "?v=" + versions[name]
 }
 
-// Handler serves the embedded assets under /static/.
 func Handler() http.Handler {
 	files := http.FileServerFS(files)
 	return http.StripPrefix("/static/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

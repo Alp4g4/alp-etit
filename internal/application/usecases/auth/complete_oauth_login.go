@@ -17,16 +17,10 @@ import (
 
 const sessionTTL = 30 * 24 * time.Hour
 
-// oauthExchanger exchanges an authorization code for the provider's verified
-// identity claims. Verifying the token (signature, audience, nonce, expiry)
-// happens inside the adapter; this use case trusts what it returns.
 type oauthExchanger interface {
 	Exchange(ctx context.Context, code, expectedNonce string) (OAuthIdentity, error)
 }
 
-// OAuthIdentity is the verified identity an OAuth provider returned.
-// Provider is set by whichever adapter produced it; this use case treats it
-// as an opaque string and never branches on it.
 type OAuthIdentity struct {
 	Provider string
 	Subject  string
@@ -49,8 +43,6 @@ type CompleteOAuthLoginUC struct {
 	allowedEmails map[string]struct{}
 }
 
-// NewCompleteOAuthLoginUC normalizes allowedEmails (trim + lowercase) once,
-// at construction, so Execute only ever does a map lookup.
 func NewCompleteOAuthLoginUC(oauth oauthExchanger, repo completeOAuthLoginRepository, clk clock.Clock, allowedEmails []string) *CompleteOAuthLoginUC {
 	allowed := make(map[string]struct{}, len(allowedEmails))
 	for _, e := range allowedEmails {
@@ -138,8 +130,6 @@ func (uc *CompleteOAuthLoginUC) Execute(ctx context.Context, in CompleteOAuthLog
 	return CompleteOAuthLoginOutput{User: u, SessionToken: token, SessionExpiresAt: sess.ExpiresAt}, nil
 }
 
-// hashToken is shared with GetSessionUserUC so both sides of the session
-// lifecycle hash a raw token the same way.
 func hashToken(token string) string {
 	sum := sha256.Sum256([]byte(token))
 	return hex.EncodeToString(sum[:])

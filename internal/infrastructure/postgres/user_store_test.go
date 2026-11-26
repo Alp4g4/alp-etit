@@ -11,12 +11,11 @@ import (
 	"github.com/Alp4g4/alp-etit/internal/domain/user"
 )
 
-func newTestUser() user.User {
-	// PostgreSQL keeps microseconds: truncate, so the value read back is equal.
+func newTestUser(email, oauthSubject string) user.User {
 	now := time.Now().UTC().Truncate(time.Microsecond)
 	return user.User{
-		ID: uuid.NewV7(), Email: "ada@example.com", Name: "Ada Lovelace", AvatarURL: "https://example.com/ada.png",
-		OAuthProvider: "test", OAuthSubject: "subject-1",
+		ID: uuid.NewV7(), Email: user.Email(email), Name: "Ada Lovelace", AvatarURL: "https://example.com/ada.png",
+		OAuthProvider: "test", OAuthSubject: oauthSubject,
 		CreatedAt: now, UpdatedAt: now,
 	}
 }
@@ -27,7 +26,7 @@ func TestUserStore(t *testing.T) {
 	store := NewUserStore(pool)
 
 	t.Run("create and find", func(t *testing.T) {
-		u := newTestUser()
+		u := newTestUser("ada@example.com", "subject-1")
 		if err := store.CreateUser(ctx, u); err != nil {
 			t.Fatalf("CreateUser: %v", err)
 		}
@@ -49,8 +48,7 @@ func TestUserStore(t *testing.T) {
 	})
 
 	t.Run("update", func(t *testing.T) {
-		u := newTestUser()
-		u.OAuthSubject = "subject-2"
+		u := newTestUser("grace@example.com", "subject-2")
 		if err := store.CreateUser(ctx, u); err != nil {
 			t.Fatal(err)
 		}
@@ -70,8 +68,8 @@ func TestUserStore(t *testing.T) {
 	})
 
 	t.Run("update missing user", func(t *testing.T) {
-		u := newTestUser()
-		u.ID, u.OAuthSubject = uuid.NewV7(), "subject-missing"
+		u := newTestUser("missing@example.com", "subject-missing")
+		u.ID = uuid.NewV7()
 		if err := store.UpdateUser(ctx, u); !errors.Is(err, usecaseauth.ErrUserNotFound) {
 			t.Errorf("err = %v, want ErrUserNotFound", err)
 		}

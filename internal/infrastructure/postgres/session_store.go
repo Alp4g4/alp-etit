@@ -24,7 +24,6 @@ func NewSessionStore(pool *pgxpool.Pool) *SessionStore {
 }
 
 func (s *SessionStore) CreateSession(ctx context.Context, sess session.Session) error {
-	// Not a cast: the entity's UserID is the session_table's user_account_id.
 	err := s.queries.CreateUserSession(ctx, sqlcgen.CreateUserSessionParams{
 		ID:            sess.ID,
 		UserAccountID: sess.UserID,
@@ -52,6 +51,5 @@ func (s *SessionStore) FindUserBySessionTokenHash(ctx context.Context, tokenHash
 		return user.User{}, fmt.Errorf("selecting user by session token: %w", err)
 	}
 
-	// the join selects exactly user_account's columns: a cast
 	return user.User(m), nil
 }

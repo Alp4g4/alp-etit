@@ -21,7 +21,7 @@ func (f fakeExchanger) Exchange(context.Context, string, string) (OAuthIdentity,
 }
 
 type fakeAuthRepo struct {
-	usersBySubject map[string]user.User // key: provider+"/"+subject
+	usersBySubject map[string]user.User
 	sessions       []session.Session
 }
 

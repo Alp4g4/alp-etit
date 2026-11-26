@@ -6,8 +6,6 @@ import (
 	"github.com/Alp4g4/alp-etit/internal/delivery/web/views"
 )
 
-// HomeHandler is a placeholder authenticated page, just enough to prove the
-// login flow works end to end; it has no use case of its own.
 type HomeHandler struct{}
 
 func NewHomeHandler() *HomeHandler { return &HomeHandler{} }

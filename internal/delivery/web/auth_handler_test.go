@@ -152,8 +152,6 @@ func TestRequireAuth_PassesThroughAuthenticated(t *testing.T) {
 }
 
 func TestCrossOriginCallbackIsNotAffected(t *testing.T) {
-	// GET requests are never blocked by http.CrossOriginProtection: only
-	// unsafe methods are. Login is entirely GET-based.
 	router := newTestRouter(fakeStarter{out: usecaseauth.StartOAuthLoginOutput{URL: "https://accounts.google.com/authorize"}}, fakeCompleter{}, fakeSessionGetter{})
 
 	req := httptest.NewRequest("GET", "/auth/google/login", nil)

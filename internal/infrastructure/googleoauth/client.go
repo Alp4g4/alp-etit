@@ -16,17 +16,11 @@ const (
 	provider = "google"
 )
 
-// Client satisfies the application's oauthAuthorizer and oauthExchanger
-// ports for Google. Everything Google-specific (its endpoints, scopes, and
-// ID token verification) is contained here; nothing escapes beyond the
-// auth.OAuthIdentity it returns.
 type Client struct {
 	oauth2   *oauth2.Config
 	verifier *oidc.IDTokenVerifier
 }
 
-// NewClient discovers Google's OIDC configuration once, at startup, so a
-// misconfigured issuer fails fast instead of on the first login.
 func NewClient(ctx context.Context, clientID, clientSecret, redirectURL string) (*Client, error) {
 	oidcProvider, err := oidc.NewProvider(ctx, issuer)
 	if err != nil {

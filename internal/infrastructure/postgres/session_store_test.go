@@ -17,7 +17,7 @@ func TestSessionStore(t *testing.T) {
 	users := NewUserStore(pool)
 	sessions := NewSessionStore(pool)
 
-	u := newTestUser()
+	u := newTestUser("session-owner@example.com", "subject-session")
 	if err := users.CreateUser(ctx, u); err != nil {
 		t.Fatal(err)
 	}

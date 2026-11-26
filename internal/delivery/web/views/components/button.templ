@@ -31,9 +31,6 @@ templ Button(p ButtonProps) {
 	<button type={ p.buttonType() } class={ buttonBase, buttonVariants[p.Variant], focusRing }>{ p.Label }</button>
 }
 
-// LinkButton is the same visual component as Button, for a navigation
-// (a GET link) instead of a form submission — never a link built with
-// hand-written classes in a page.
 templ LinkButton(href, label string, variant ButtonVariant) {
 	<a href={ templ.SafeURL(href) } class={ buttonBase, buttonVariants[variant], focusRing }>{ label }</a>
 }

@@ -19,8 +19,6 @@ type Config struct {
 	CookieSecure       bool
 }
 
-// loadConfig is the only code that reads the environment: it applies
-// defaults, validates, and reports every missing or invalid value at once.
 func loadConfig() (Config, error) {
 	cfg := Config{
 		HTTPAddr:           getenv("HTTP_ADDR", ":8080"),

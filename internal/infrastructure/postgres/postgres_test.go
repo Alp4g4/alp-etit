@@ -12,8 +12,6 @@ import (
 	tcpostgres "github.com/testcontainers/testcontainers-go/modules/postgres"
 )
 
-// newTestPool starts a PostgreSQL container, applies the real migrations as
-// make migrate-up does, and returns a pool on it. It needs Docker.
 func newTestPool(t *testing.T) *pgxpool.Pool {
 	t.Helper()
 	ctx := context.Background()
@@ -38,7 +36,6 @@ func newTestPool(t *testing.T) *pgxpool.Pool {
 	}
 	t.Cleanup(pool.Close)
 
-	// goose runs on database/sql: the same pool, through pgx's stdlib adapter
 	db := stdlib.OpenDBFromPool(pool)
 	t.Cleanup(func() { _ = db.Close() })
 	provider, err := goose.NewProvider(goose.DialectPostgres, db, os.DirFS("migrations"))

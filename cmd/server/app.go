@@ -19,15 +19,12 @@ import (
 
 const shutdownTimeout = 10 * time.Second
 
-// UseCases groups one exported field per use case, filled once by NewApp.
 type UseCases struct {
 	StartOAuthLogin    *usecaseauth.StartOAuthLoginUC
 	CompleteOAuthLogin *usecaseauth.CompleteOAuthLoginUC
 	GetSessionUser     *usecaseauth.GetSessionUserUC
 }
 
-// App holds the configuration, the UseCases, and the delivery adapters built
-// from them, plus whatever needs closing on shutdown.
 type App struct {
 	cfg        Config
 	useCases   UseCases
@@ -35,10 +32,7 @@ type App struct {
 	httpServer *http.Server
 }
 
-// NewApp builds in a fixed order: infrastructure, then use cases, then
-// delivery.
 func NewApp(ctx context.Context, cfg Config) (*App, error) {
-	// 1. infrastructure
 	pool, err := postgres.Open(ctx, cfg.DatabaseURL)
 	if err != nil {
 		return nil, fmt.Errorf("opening database: %w", err)
@@ -57,15 +51,12 @@ func NewApp(ctx context.Context, cfg Config) (*App, error) {
 
 	clk := system.NewClock()
 
-	// 2. use cases: oauthClient is the only concrete, provider-specific value
-	// in this graph; everything downstream only sees the generic ports.
 	useCases := UseCases{
 		StartOAuthLogin:    usecaseauth.NewStartOAuthLoginUC(oauthClient),
 		CompleteOAuthLogin: usecaseauth.NewCompleteOAuthLoginUC(oauthClient, authStore, clk, cfg.AllowedEmails),
 		GetSessionUser:     usecaseauth.NewGetSessionUserUC(authStore, clk),
 	}
 
-	// 3. delivery
 	logger := newLogger(cfg)
 	authHandler := web.NewAuthHandler(useCases.StartOAuthLogin, useCases.CompleteOAuthLogin, cfg.CookieSecure, logger)
 	homeHandler := web.NewHomeHandler()
@@ -79,8 +70,6 @@ func newLogger(cfg Config) *slog.Logger {
 	return slog.New(slog.NewJSONHandler(os.Stderr, &slog.HandlerOptions{Level: cfg.LogLevel}))
 }
 
-// Run starts the HTTP server and blocks until ctx is cancelled or the server
-// fails, then shuts it down gracefully.
 func (a *App) Run(ctx context.Context) error {
 	errCh := make(chan error, 1)
 	go func() {
@@ -101,7 +90,6 @@ func (a *App) Run(ctx context.Context) error {
 	return a.httpServer.Shutdown(shutdownCtx)
 }
 
-// Close releases the infrastructure opened by NewApp.
 func (a *App) Close() {
 	a.pool.Close()
 }

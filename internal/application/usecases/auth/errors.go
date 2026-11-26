@@ -2,7 +2,6 @@ package auth
 
 import "errors"
 
-// Application errors: failures of the flow, not business rules.
 var (
 	ErrUserNotFound    = errors.New("user not found")
 	ErrSessionNotFound = errors.New("session not found")

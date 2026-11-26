@@ -11,7 +11,6 @@ import templruntime "github.com/a-h/templ/runtime"
 
 import "github.com/Alp4g4/alp-etit/internal/delivery/web/views/components"
 
-// LoginView is the view model of the login page: display-ready strings only.
 type LoginView struct {
 	ErrorMessage string
 }
@@ -76,7 +75,15 @@ func LoginCard(vm LoginView) templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"mx-auto max-w-sm space-y-6 rounded-md border border-line-strong bg-surface p-8 text-center\"><h1 class=\"text-2xl font-semibold text-content\">Sign in</h1>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"grid border border-line-strong md:min-h-[32rem] md:grid-cols-[3fr_2fr]\"><div class=\"relative flex flex-col justify-center gap-4 overflow-hidden px-8 py-12 md:px-12\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = contourLines().Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"relative space-y-4\"><p class=\"font-serif text-3xl text-content md:text-4xl\">alp-etit</p><p class=\"max-w-xs text-content-muted\">A private workspace, kept to a short list of approved accounts.</p></div></div><div class=\"flex flex-col justify-center gap-6 border-t border-line-strong px-8 py-12 md:border-t-0 md:border-l md:px-10\"><div class=\"space-y-2\"><h1 class=\"font-serif text-2xl text-content\">Enter</h1><p class=\"text-sm text-content-muted\">Sign in with the Google account you were added with.</p></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -86,11 +93,36 @@ func LoginCard(vm LoginView) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = components.LinkButton("/auth/google/login", "Sign in with Google", components.ButtonPrimary).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = components.LinkButton("/auth/google/login", "Continue with Google", components.ButtonPrimary).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<p class=\"text-xs text-content-muted\">Not on the list yet? Nothing will happen here — ask whoever invited you.</p></div></div>")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		return nil
+	})
+}
+
+func contourLines() templ.Component {
+	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
+		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
+		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
+			return templ_7745c5c3_CtxErr
+		}
+		templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
+		if !templ_7745c5c3_IsBuffer {
+			defer func() {
+				templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err == nil {
+					templ_7745c5c3_Err = templ_7745c5c3_BufErr
+				}
+			}()
+		}
+		ctx = templ.InitializeContext(ctx)
+		ctx = templ.ClearChildren(ctx)
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<svg class=\"pointer-events-none absolute inset-0 h-full w-full text-content opacity-10\" viewBox=\"0 0 400 560\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M-20,60 C 60,30 100,90 180,60 C 260,30 300,90 420,55\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"></path> <path d=\"M-20,140 C 50,170 110,110 190,145 C 270,180 330,110 420,150\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"></path> <path d=\"M-20,230 C 70,200 120,260 200,225 C 280,195 320,250 420,220\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"></path> <path d=\"M-20,320 C 60,350 130,290 210,330 C 290,365 340,300 420,335\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"></path> <path d=\"M-20,410 C 80,380 140,440 220,405 C 300,375 350,430 420,400\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"></path> <path d=\"M-20,500 C 70,530 140,470 220,510 C 300,545 360,480 420,515\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"></path></svg>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

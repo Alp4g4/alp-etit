@@ -16,8 +16,6 @@ type sessionUserGetter interface {
 
 type userContextKey struct{}
 
-// RequireAuth sends an anonymous or expired visitor to /login; an
-// authenticated one gets the signed-in user.User in its request context.
 func RequireAuth(getter sessionUserGetter, logger *slog.Logger, next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		cookie, err := r.Cookie(sessionCookie)

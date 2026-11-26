@@ -15,6 +15,5 @@ func NewRouter(auth *AuthHandler, home *HomeHandler, sessionGetter sessionUserGe
 	mux.HandleFunc("GET /auth/google/callback", auth.GoogleCallback)
 	mux.Handle("GET /", RequireAuth(sessionGetter, logger, http.HandlerFunc(home.Home)))
 
-	// CSRF protection from the browser's Sec-Fetch-Site and Origin headers: no token.
 	return http.NewCrossOriginProtection().Handler(mux)
 }

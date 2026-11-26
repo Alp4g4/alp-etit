@@ -5,11 +5,19 @@
         "source": "github",
         "repo": "Alp4g4/alp-agora"
       }
+    },
+    "anthropic-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/skills"
+      }
     }
   },
   "enabledPlugins": {
     "go@alp-agora": true,
     "web-design@alp-agora": true,
-    "dev-agent@alp-agora": true
+    "dev-agent@alp-agora": true,
+
+    "@anthropic-agent-skills": true
   }
 }

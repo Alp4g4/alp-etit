@@ -2,8 +2,6 @@ package views
 
 import "github.com/Alp4g4/alp-etit/internal/delivery/web/static"
 
-// Every status but 204 is swapped: the server decides where. A 422 replaces the
-// form it answers, any other error is retargeted to #alerts by the server.
 const htmxConfig = `{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"[45]..","swap":true,"error":true}]}`
 
 templ Layout(title string) {

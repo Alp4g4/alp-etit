@@ -7,8 +7,6 @@ import (
 
 type Email string
 
-// ParseEmail validates and normalizes a raw email.
-// Any Email produced by ParseEmail is known to be valid.
 func ParseEmail(rawEmail string) (Email, error) {
 	trimmed := strings.TrimSpace(rawEmail)
 	addr, err := mail.ParseAddress(trimmed)

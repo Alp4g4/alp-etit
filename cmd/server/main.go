@@ -1,6 +1,3 @@
-// Command server is the composition root of the web application: it loads
-// the configuration, builds the App (app.go), runs it until a signal
-// arrives, and shuts it down.
 package main
 
 import (
@@ -17,7 +14,6 @@ import (
 )
 
 func main() {
-	// main.go never logs: its messages go to stderr with fmt.
 	if err := godotenv.Load(); err != nil {
 		if !errors.Is(err, fs.ErrNotExist) {
 			log.Fatalf("loading .env: %v", err)
@@ -40,7 +36,7 @@ func main() {
 
 	err = app.Run(ctx)
 	stop()
-	app.Close() // before os.Exit, which would skip deferred calls
+	app.Close()
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "application stopped: %v\n", err)

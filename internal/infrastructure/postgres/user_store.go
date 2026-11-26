@@ -17,16 +17,11 @@ type UserStore struct {
 	queries *sqlcgen.Queries
 }
 
-// The pool comes from the constructor: main opens it with Open and closes it.
 func NewUserStore(pool *pgxpool.Pool) *UserStore {
 	return &UserStore{queries: sqlcgen.New(pool)}
 }
 
 func (s *UserStore) CreateUser(ctx context.Context, u user.User) error {
-	// same fields, same order, same types as the entity: a cast.
-	// A unique violation here is a race (two requests creating the same
-	// identity at once): the use case has nothing more specific to do with
-	// it than any other failure, so it is wrapped as-is.
 	if err := s.queries.CreateUserAccount(ctx, sqlcgen.CreateUserAccountParams(u)); err != nil {
 		return fmt.Errorf("inserting user %s: %w", u.ID, err)
 	}
@@ -46,13 +41,10 @@ func (s *UserStore) FindUserByOAuthIdentity(ctx context.Context, provider, subje
 		return user.User{}, fmt.Errorf("selecting user by oauth identity: %w", err)
 	}
 
-	// stored data is trusted: the cast does not call ParseEmail again
 	return user.User(m), nil
 }
 
 func (s *UserStore) UpdateUser(ctx context.Context, u user.User) error {
-	// Not a cast: the UPDATE sets every column but id and created_at, and its
-	// parameters end with the id of the WHERE, so the shapes differ.
 	rows, err := s.queries.UpdateUserAccount(ctx, sqlcgen.UpdateUserAccountParams{
 		Email:         u.Email,
 		Name:          u.Name,
@@ -66,7 +58,6 @@ func (s *UserStore) UpdateUser(ctx context.Context, u user.User) error {
 		return fmt.Errorf("updating user %s: %w", u.ID, err)
 	}
 
-	// :execrows: no row means no user with this id, without reading it first
 	if rows == 0 {
 		return usecaseauth.ErrUserNotFound
 	}
